@@ -67,7 +67,7 @@ ALLOWED_LOG_EXTENSIONS = {'log', 'txt', 'cbr'}
 
 # Scoring rules
 PHONE_QSO_POINTS = 2
-CW_DIGITAL_QSO_POINTS = 4
+CW_DIGITAL_QSO_POINTS = 3
 
 # Bonus points
 BONUS_CALLSIGN = 'N5LCC'  # Bonus for working N5LCC (Louisiana Contest Club)

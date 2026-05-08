@@ -394,6 +394,9 @@ class UnifiedLogProcessor:
             
             # Convert frequency to band
             band = str(freq_to_band(freq_khz))
+            if band == 'None':
+                print('break band')
+                continue
             
             # Normalize mode
             if mode in PHONE_MODES:
