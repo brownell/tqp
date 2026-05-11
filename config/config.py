@@ -251,7 +251,7 @@ LEADERBOARDS = [
 
         },
 
-        {'title': 'IN', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"]]},
+        {'title': 'IN', 'ands': [["location_type in ('FIXED', 'MOBILE')"]]},
         {'title': 'OUT', 'ands': [["location_type in ('NON-LA', 'DX')"]]},
     ],
     
@@ -294,13 +294,13 @@ LEADERBOARDS = [
 
         
         # Tables in this section
-        # {'title': 'LFQ', 'ands': [['location_type', 'LA-FIXED'], ['power_level', 'QRP']]},
-        # {'title': 'LFL', 'ands': [['location_type', 'LA-FIXED'], ['power_level', 'LOW']]},
-        # {'title': 'LFH', 'ands': [['location_type', 'LA-FIXED'], ['power_level', 'HIGH']]},
-        # {'title': 'LFA', 'ands': [['location_type', 'LA-FIXED']]},
-        {'title': 'LFS', 'ands': [['location_type', 'LA-FIXED'], ['mode_category', 'SSB']]},
-        {'title': 'LFC', 'ands': [['location_type', 'LA-FIXED'], ['mode_category', 'CW/DIGITAL']]},
-        {'title': 'LFM', 'ands': [['location_type', 'LA-FIXED'], ['mode_category', 'MIXED']]},
+        # {'title': 'LFQ', 'ands': [['location_type', 'FIXED'], ['power_level', 'QRP']]},
+        # {'title': 'LFL', 'ands': [['location_type', 'FIXED'], ['power_level', 'LOW']]},
+        # {'title': 'LFH', 'ands': [['location_type', 'FIXED'], ['power_level', 'HIGH']]},
+        # {'title': 'LFA', 'ands': [['location_type', 'FIXED']]},
+        {'title': 'LFS', 'ands': [['location_type', 'FIXED'], ['mode_category', 'SSB']]},
+        {'title': 'LFC', 'ands': [['location_type', 'FIXED'], ['mode_category', 'CW/DIGITAL']]},
+        {'title': 'LFM', 'ands': [['location_type', 'FIXED'], ['mode_category', 'MIXED']]},
     ],
 
      # Section 3: Louisiana ROVER Stations
@@ -318,13 +318,13 @@ LEADERBOARDS = [
             ]
         },
         
-        # {'title': 'LRQ', 'ands': [['location_type', 'LA-ROVER'], ['power_level', 'QRP']]},
-        # {'title': 'LRL', 'ands': [['location_type', 'LA-ROVER'], ['power_level', 'LOW']]},
-        # {'title': 'LRH', 'ands': [['location_type', 'LA-ROVER'], ['power_level', 'HIGH']]},
-        # {'title': 'LRA', 'ands': [['location_type', 'LA-ROVER']]},
-        {'title': 'LRS', 'ands': [['location_type', 'LA-ROVER'], ['mode_category', 'SSB']]},
-        {'title': 'LRC', 'ands': [['location_type', 'LA-ROVER'], ['mode_category', 'CW/DIGITAL']]},
-        {'title': 'LRM', 'ands': [['location_type', 'LA-ROVER'], ['mode_category', 'MIXED']]},
+        # {'title': 'LRQ', 'ands': [['location_type', 'MOBILE'], ['power_level', 'QRP']]},
+        # {'title': 'LRL', 'ands': [['location_type', 'MOBILE'], ['power_level', 'LOW']]},
+        # {'title': 'LRH', 'ands': [['location_type', 'MOBILE'], ['power_level', 'HIGH']]},
+        # {'title': 'LRA', 'ands': [['location_type', 'MOBILE']]},
+        {'title': 'LRS', 'ands': [['location_type', 'MOBILE'], ['mode_category', 'SSB']]},
+        {'title': 'LRC', 'ands': [['location_type', 'MOBILE'], ['mode_category', 'CW/DIGITAL']]},
+        {'title': 'LRM', 'ands': [['location_type', 'MOBILE'], ['mode_category', 'MIXED']]},
     ],
 
     # Section 5: Class + Mode + Power
@@ -340,15 +340,15 @@ LEADERBOARDS = [
 
         },
 
-        {'title': 'PHQ', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'SSB'], ['power_level', 'QRP']]},
-        {'title': 'PHL', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'SSB'], ['power_level', 'LOW']]},
-        {'title': 'PHH', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'SSB'], ['power_level', 'HIGH']]},
-        {'title': 'CWQ', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'QRP']]},
-        {'title': 'CWL', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'LOW']]},
-        {'title': 'CWH', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'HIGH']]},
-        {'title': 'MXQ', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'MIXED'], ['power_level', 'QRP']]},
-        {'title': 'MXL', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'MIXED'], ['power_level', 'LOW']]},
-        {'title': 'MXH', 'ands': [["location_type in ('LA-FIXED', 'LA-ROVER')"], ['mode_category', 'MIXED'], ['power_level', 'HIGH']]},
+        {'title': 'PHQ', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'SSB'], ['power_level', 'QRP']]},
+        {'title': 'PHL', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'SSB'], ['power_level', 'LOW']]},
+        {'title': 'PHH', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'SSB'], ['power_level', 'HIGH']]},
+        {'title': 'CWQ', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'QRP']]},
+        {'title': 'CWL', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'LOW']]},
+        {'title': 'CWH', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'CW/DIGITAL'], ['power_level', 'HIGH']]},
+        {'title': 'MXQ', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'MIXED'], ['power_level', 'QRP']]},
+        {'title': 'MXL', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'MIXED'], ['power_level', 'LOW']]},
+        {'title': 'MXH', 'ands': [["location_type in ('FIXED', 'MOBILE')"], ['mode_category', 'MIXED'], ['power_level', 'HIGH']]},
 
         {'title': 'PHQN', 'ands': [["location_type in ('NON-LA', 'DX')"], ['mode_category', 'SSB'], ['power_level', 'QRP']]},
         {'title': 'PHLN', 'ands': [["location_type in ('NON-LA', 'DX')"], ['mode_category', 'SSB'], ['power_level', 'LOW']]},

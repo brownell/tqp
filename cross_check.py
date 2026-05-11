@@ -75,14 +75,14 @@ def score_qsos(result: Dict, contest_year: str) -> None:
 
         # NOT DX - ROVER gets a qso_check that includes his QTH because he can call same
         # station multiple toimes from different parishes
-        if result['location_type'] == "LA-ROVER":
+        if result['location_type'] == "MOBILE":
                 qso_check = band + mode_cat + sent_qth + rcvd_call
                 if sent_qth not in result['parishes_activated']:
                     result['parishes_activated'].add(sent_qth)
         else: ## MUST be LA Fixed or State or Province
             qso_check = band + mode_cat + rcvd_call
 
-        if result['location_type'] == "LA-FIXED" and sent_qth not in result['parishes_activated']:
+        if result['location_type'] == "FIXED" and sent_qth not in result['parishes_activated']:
             result['parishes_activated'].add(sent_qth)
                 
         if qso_check in qso_dups:
@@ -135,7 +135,7 @@ def score_qsos(result: Dict, contest_year: str) -> None:
                 result['parishes_worked_multiplier'] += 1
             
             # LA stations get state, province, and DX multipliers
-            if result['location_type'] == 'LA-FIXED' or result['location_type'] == 'LA-ROVER':
+            if result['location_type'] == 'FIXED' or result['location_type'] == 'MOBILE':
                 if dx_rcvd_qth:  ## DX multiplier
                     result['dx_worked'].add(dx_rcvd_qth['dxcc_entity'])
                     result['dx_worked_multiplier'] += 1
@@ -158,17 +158,17 @@ def score_qsos(result: Dict, contest_year: str) -> None:
     result['final_score'] = result['qso_points'] * result['total_multipliers']
 
     ## add bonus points for one or more N5LCC contacts
-    if result['worked_n5lcc']:
-        result['final_score'] += CALLSIGN_BONUS_POINTS
+    # if result['worked_n5lcc']:
+    #     result['final_score'] += CALLSIGN_BONUS_POINTS
 
-    ## Add rover bonus points for activated parishes
-    if result['location_type'] == 'LA-ROVER':
-        result['rover_bonus_points'] = len(result['parishes_activated']) * ROVER_PARISH_BONUS
-        result['final_score'] += result['rover_bonus_points']
+    # ## Add rover bonus points for activated parishes
+    # if result['location_type'] == 'MOBILE':
+    #     result['rover_bonus_points'] = len(result['parishes_activated']) * ROVER_PARISH_BONUS
+    #     result['final_score'] += result['rover_bonus_points']
 
-    ## Bonus for something outside of QSOs
-    if result['callsign'] in EXTRA_BONUS_CALLS and contest_year == EXTRA_BONUS_YEAR:
-        result['final_score'] += EXTRA_BONUS_POINTS
+    # ## Bonus for something outside of QSOs
+    # if result['callsign'] in EXTRA_BONUS_CALLS and contest_year == EXTRA_BONUS_YEAR:
+    #     result['final_score'] += EXTRA_BONUS_POINTS
 
 
 ## END of score_qsos
@@ -274,12 +274,6 @@ def build_qso_index(all_results):
             # Skip QSOs that are already marked invalid (mode mismatches, etc.)
             if qso.get('is_valid', True) == False:
                 continue
-            
-            # Parse timestamp
-            # try:
-            #     qso_time = parse_qso_timestamp(qso['date'], qso['time'])
-            # except:
-            #     continue  # Skip QSOs with invalid timestamps
             
             # Add to index under the callsign worked
             index[qso['rcvd_call']].append({
